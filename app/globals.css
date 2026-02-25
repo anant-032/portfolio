@@ -5,6 +5,10 @@
   --foreground: #171717;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -23,4 +27,23 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
+
+/* typography improvements */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--foreground);
+  font-weight: 600;
+  line-height: 1.25;
+}
+h1 { font-size: 2.25rem; margin-top: 2.5rem; margin-bottom: 1rem; }
+h2 { font-size: 1.875rem; margin-top: 2rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.5rem; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+
+section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* ensure consistent vertical rhythm for paragraphs */
+p { margin-bottom: 1.25rem; }

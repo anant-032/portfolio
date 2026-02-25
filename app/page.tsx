@@ -1,64 +1,89 @@
-import Image from "next/image";
+import { Hero } from "../components/Hero";
+import { Projects } from "../components/Projects";
+import { Skills } from "../components/Skills";
+import { Navbar } from "../components/Navbar";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+      <Navbar />
+      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between pt-32 py-32 px-16 bg-white dark:bg-black sm:items-start">
+        <div id="hero">
+          <Hero
+            title="Anant"
+            subtitle="Computer Science Engineering Student"
+            description={
+              "Specializing in backend systems and intelligent applications. I build scalable, efficient software as part of my CS engineering training."
+            }
+            primaryAction={{
+              href: '#projects',
+              label: 'View Projects',
+            }}
+            secondaryAction={{
+              href: 'mailto:anant@example.com',
+              label: 'Contact Me',
+            }}
+          />
+        </div>
+        <Projects
+          id="projects"
+          projects={[
+            {
+              title: "AVL AI Assistant",
+              description: "Tool combining machine learning and algorithms to recommend AVL tree balancing operations.",
+              architecture: "Distributed microservices: Python/TensorFlow inference engine exposed via Node.js/Express API gateway, containerized with Docker and orchestrated with Kubernetes.",
+              problemStatement: "Developers often misapply rotations during AVL tree updates, leading to skewed trees and degraded performance at scale.",
+              solution: "Deployed an AI model that inspects tree state and transaction context, returning precise rotation sequences to maintain strict balance.",
+              challenges: [
+                "Maintaining sub-50ms response time for real-time assistance",
+                "Validating ML output against formal AVL invariants",
+                "Orchestrating GPU-backed inference in a stateless cloud environment",
+              ],
+              techStack: ["Python", "TensorFlow", "Node.js", "Docker", "Kubernetes"],
+              githubUrl: "https://github.com/example/avl-assistant",
+            },
+
+            {
+              title: "Portfolio Website",
+              description: "A personal site showcasing work and blog posts.",
+              problemStatement: "Needed a central online presence to consolidate projects and blog content.",
+              solution: "Built a performant Next.js site with markdown-based blog and static generation.",
+              challenges: [
+                "Optimizing build time for large content volume",
+                "Implementing responsive dark/light mode with Tailwind",
+              ],
+              techStack: ["Next.js", "Tailwind", "TypeScript"],
+              githubUrl: "https://github.com/example/portfolio",
+              liveUrl: "https://example.com",
+            },
+            {
+              title: "API Service",
+              description: "Backend service providing JSON APIs.",
+              problemStatement: "Legacy monolith slowed feature development and scaled poorly.",
+              solution: "Rewrote as modular Node.js/Express microservice with MongoDB and Redis caching.",
+              challenges: [
+                "Ensuring zero-downtime migration",
+                "Managing data consistency across shards",
+              ],
+              techStack: ["Node.js", "Express", "MongoDB"],
+              githubUrl: "https://github.com/example/api-service",
+            },
+            {
+              title: "Design System",
+              description: "Reusable component library for internal apps.",
+              problemStatement: "Different teams duplicated UI elements leading to inconsistent UX.",
+              solution: "Created a Storybook-driven React component library distributed via npm.",
+              challenges: [
+                "Maintaining backward compatibility",
+                "Documenting usage patterns for non-designers",
+              ],
+              techStack: ["React", "Storybook", "CSS Modules"],
+              githubUrl: "https://github.com/example/design-system",
+              liveUrl: "https://npmjs.com/package/design-system",
+            },
+          ]}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <Skills id="skills" />
       </main>
     </div>
   );
